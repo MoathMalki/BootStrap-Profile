@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>SnapFolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #232323;
+            color: #fff;
+            min-height: 100vh;
+        }
+        .sidebar {
+            background: #1a1a1a;
+            border-radius: 24px;
+            padding: 32px 24px;
+            min-height: 90vh;
+        }
+        .sidebar .nav-link {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover {
+            color: #fff;
+            background: #232323;
+            border-radius: 12px;
+        }
+        .sidebar .social-icons .btn {
+            background: #232323;
+            color: #fff;
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+        .sidebar .social-icons .btn:hover {
+            background: #fff;
+            color: #232323;
+        }
+        .profile-img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 8px 8px 0 #232323;
+            object-fit: cover;
+            max-width: 320px;
+            max-height: 320px;
+        }
+        .main-title {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .main-title span {
+            border-bottom: 4px solid #fff;
+        }
+        .subtitle {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .desc {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        .btn-main {
+            background: #fff;
+            color: #232323;
+            font-weight: bold;
+            border-radius: 24px;
+            padding: 10px 28px;
+            margin-right: 16px;
+        }
+        .btn-outline-main {
+            border: 2px solid #fff;
+            color: #fff;
+            border-radius: 24px;
+            padding: 10px 28px;
+            font-weight: bold;
+        }
+        .icon-row .btn {
+            background: #232323;
+            color: #fff;
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+        .icon-row .btn:hover {
+            background: #fff;
+            color: #232323;
+        }
+        
+        .profile-card {
+            background: #232323;
+            border-radius: 32px;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.2);
+            padding: 40px 32px;
+            margin-bottom: 32px;
+        }
+        .profile-card .profile-img2 {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            margin: 0 auto 20px auto;
+            display: block;
+        }
+        .profile-card .profile-heart {
+            position: absolute;
+            right: 22%;
+            top: 38%;
+            background: #fff;
+            border-radius: 50%;
+            padding: 8px;
+            font-size: 1.3rem;
+            color: #d32f2f;
+            border: 2px solid #232323;
+        }
+        .profile-card .profile-name {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 0.2rem;
+        }
+        .profile-card .profile-title {
+            text-align: center;
+            color: #ccc;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+        .profile-card .profile-info .input-group {
+            margin-bottom: 1.2rem;
+        }
+        .profile-card .profile-info .form-control {
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+        }
+        .profile-card .profile-info .input-group-text {
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 12px 0 0 12px;
+        }
+        @media (max-width: 991px) {
+            .profile-card {
+                margin-bottom: 24px;
+            }
+        }
+        .stats-card {
+            background: #1a1a1a;
+            border-radius: 24px;
+            padding: 40px 24px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .stats-card .stat {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .stats-card .stat-label {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        .get-to-know-btn {
+            background: #fff;
+            color: #232323;
+            font-weight: bold;
+            border-radius: 24px;
+            padding: 10px 28px;
+            margin-bottom: 24px;
+            float: right;
+        }
+        
+        .contact-card {
+            background:#fff;
+            border-radius:20px;
+            padding:2.5rem 2rem;
+            min-height:100%;
+            color:#4b2e2e;
+        }
+        .contact-card h2 {
+            font-weight:bold;
+            margin-bottom:1.5rem;
+            color:#4b2e2e;
+        }
+        .contact-card p {
+            color:#6d4c4c;
+        }
+        .contact-card .icon-circle {
+            background:#f3ecec;
+            width:64px;
+            height:64px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-right:1rem;
+        }
+        .contact-card .bi {
+            font-size:2rem;
+            color:#4b2e2e;
+        }
+        .contact-form-card {
+            background:#1a1a1a;
+            border-radius:20px;
+            padding:2.5rem 2rem;
+            min-height:100%;
+        }
+        .contact-form-card h2 {
+            font-weight:bold;
+            margin-bottom:1.5rem;
+        }
+        .contact-form-card p {
+            color:#ccc;
+        }
+        .contact-form-card .form-control {
+            background:#232323;
+            color:#fff;
+            border:none;
+            border-radius:12px;
+        }
+        .contact-form-card textarea.form-control {
+            min-height:120px;
+        }
+        .contact-form-card .btn {
+            background:#fff;
+            color:#4b2e2e;
+            font-weight:bold;
+            font-size:1.2rem;
+            border-radius:2rem;
+            padding:10px 40px;
+        }
+        @media (max-width: 991px) {
+            .profile-img {
+                max-width: 220px;
+                max-height: 220px;
+            }
+            .profile-card .profile-img2 {
+                width: 120px;
+                height: 120px;
+            }
+            .resume-sidebar img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="row align-items-center mb-5" id="home">
+        <div class="col-lg-3 mb-4">
+            <div class="sidebar d-flex flex-column justify-content-between h-100">
+                <div>
+                    <ul class="nav flex-column mb-4">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#home"><i class="bi bi-house-door me-2"></i>Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about"><i class="bi bi-person me-2"></i>About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#skills"><i class="bi bi-images me-2"></i>Skills</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact"><i class="bi bi-envelope me-2"></i>Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="social-icons d-flex justify-content-start">
+                    <a href="https://www.facebook.com/moazj.moudi" class="btn"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/moath_mouadi/" class="btn"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center">
+            <div>
+                <div class="main-title mb-2"><span>SnapFolio</span></div>
+                <div class="subtitle mb-2">Moath Mouadi</div>
+                <div class="mb-3 fs-4">I'm a <span class="fw-bold border-bottom border-2 pb-1">Web Developer</span></div>
+                <div class="desc mb-4">
+                    I am a young man with a passion for learning and gaining experience from trainers or at university, and I also gain experience on my own.
+                </div>
+                <div class="mb-4">
+                    <a href="https://github.com/MoathMalki" class="btn btn-main">View My Work</a>
+                    
+                </div>
+                <div class="icon-row d-flex">
+                    <a href="https://github.com/MoathMalki" class="btn"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/in/moath-mouadi-13592a372/" class="btn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 d-flex align-items-center justify-content-center">
+            <img src="prfilepicture.jpeg" class="profile-img" alt="Profile">
+        </div>
+    </div>
+
+    <div class="row justify-content-center mb-5" id="about">
+        <div class="col-lg-4 mb-4">
+            <div class="profile-card position-relative">
+                <img src="bfb.jpeg" class="profile-img2" alt="Marcus Thompson">
+                <span class="profile-heart position-absolute"><i class="bi bi-heart-fill"></i></span>
+                <div class="profile-name">Moath Mouadi</div>
+                <div class="profile-title">Creative Director &amp;Software Developer</div>
+                <div class="profile-info">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="text" class="form-control" value="moathmouadi4@gmail.com" readonly>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                        <input type="text" class="form-control" value="+972 568082707" readonly>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                        <input type="text" class="form-control" value="Palestine, Rammallah" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 mb-4">
+            <a href="https://www.linkedin.com/in/moath-mouadi-13592a372/" class="get-to-know-btn">Get to Know Me</a>
+            <div class="section-title">I am passionate about self-improvement</div>
+            <div class="stats-card d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat">50+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div>
+                    <div class="stat">1+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div>
+                    <div class="stat">95%</div>
+                    <div class="stat-label">Satisfaction of trainers</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-2 text-secondary">Specialization</div>
+                    <div class="fw-bold mb-3">FULL STACK &amp; Development</div>
+                    <div class="mb-2 text-secondary">Education</div>
+                    <div class="fw-bold mb-3">Computer Science</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-2 text-secondary">Experience Level</div>
+                    <div class="fw-bold mb-3">Junior</div>
+                    <div class="mb-2 text-secondary">Languages</div>
+                    <div class="fw-bold mb-3">English, Arabic</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center my-5" id="skills">
+        <div class="col-12 text-center mb-4">
+            <h2 class="skills-section-title">
+                <span style="border-bottom:4px solid #fff; padding:0 1rem;">Skills</span>
+            </h2>
+            <p class="mt-3" style="color:#eee;font-size:1.2rem;">
+                Some of the skills I have acquired
+            </p>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="skills-card">
+                <h3>Front-end Development</h3>
+                <hr>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight:bold;">HTML/CSS</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight:bold;">JavaScript</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight:bold;">React</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="skills-card">
+                <h3>Back-end Development</h3>
+                <hr>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight:bold;">PHP</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight:bold;">Python</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span style="font-weight:bold;">SQL</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 65%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center my-5" id="contact">
+        <div class="col-12 text-center mb-4">
+            <h2 style="font-size:2.5rem;font-weight:bold;">
+                <span style="border-bottom:4px solid #fff; padding:0 1rem;">Contact</span>
+            </h2>
+            <p class="mt-3" style="color:#eee;font-size:1.2rem;">
+                A section that facilitates communication between us
+            </p>
+        </div>
+        <div class="col-lg-5 mb-4">
+            <div class="contact-card">
+                <h2>Contact Info</h2>
+                <p>Here are some details about me to help you get in touch with me.</p>
+                <div class="mb-4 d-flex align-items-center">
+                    <div class="icon-circle">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight:bold;font-size:1.2rem;">Our Location</div>
+                        <div style="font-size:1rem;">Palestine<br>Rammallah, Kafer Malik</div>
+                    </div>
+                </div>
+                <div class="mb-4 d-flex align-items-center">
+                    <div class="icon-circle">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight:bold;font-size:1.2rem;">Phone Number</div>
+                        <div style="font-size:1rem;">+972 568082707</div>
+                    </div>
+                </div>
+                <div class="mb-2 d-flex align-items-center">
+                    <div class="icon-circle">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight:bold;font-size:1.2rem;">Email Address</div>
+                        <div style="font-size:1rem;">moathmouadi4@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 mb-4">
+            <div class="contact-form-card">
+                <h2>Get In Touch</h2>
+                <p>Enter your Name ,Subjectو Email Address, and Message Content.</p>
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <input type="text" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" placeholder="Subject">
+                    </div>
+                    <div class="mb-4">
+                        <textarea class="form-control" rows="5" placeholder="Message"></textarea>
+                    </div>
+                    <div class="text-end">
+                        <button type="submit" class="btn">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
